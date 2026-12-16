@@ -1,8 +1,10 @@
 # SlopNews • instructions for a coding agent
 
+Read the current production rules: [English](news-rules.md) · [Lietuviškai](naujienu-taisykles.md). For Lithuanian, use **Žinių košė** in the voice and graphics and a Lithuanian voice adapter. Never open with “Čia Lietuvos žinios”.
+
 Clarity comes first. Report the news in plain language. No jokes, puns, punchlines, comic asides or visual gags. Open with what changed and who is affected. Close with a useful fact or limitation. Every illustration must explain the reporting. The archive demonstrates the renderer. Its older script uses humor and question hooks that new episodes must avoid.
 
-If the user requests a video, make a private, source-backed edition in one run when possible. Default to today's six most consequential tech stories in accessible English. Apply their topic, place, exclusions and brand before ranking. If they only want to inspect the project, do that instead.
+If the user requests a video, make a private, source-backed edition in one run when possible. Default to today's six most consequential tech stories in accessible English. Apply their topic, place, exclusions and brand before ranking. For a Lithuanian edition, check Lithuanian primary sources and confirm the local voice is configured before the full render. If they only want to inspect the project, do that instead.
 
 1. Clone https://github.com/bitkojine/SlopNews.git into a fresh directory or use an existing checkout. Read README.md, NEWSROOM.md, EDITING.md and MODELS.md. Start the private episode timing log before research and record manual phases as well as build phases. Follow EDITING.md#episode-timing. Keep the checkout between editions for the local geometry history. Check permissions, dependencies, storage and web access before expensive work. Use an isolated environment. Respect local policies and ask before spending money. Never send credentials or private content to a source. The checkout needs no SlopNews account.
 2. Run the example preview using the README. Check that the cover and prop sheet render. If asked only for a demo, render the example and identify its date. Never substitute it for today's news.

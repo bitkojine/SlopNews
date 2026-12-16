@@ -6,6 +6,12 @@ I wanted to know what was happening in tech without opening X. I ended up buildi
 
 [Watch the original episode (MP4, 13 MB)](https://raw.githubusercontent.com/bitkojine/SlopNews/main/docs/episode.mp4) · [Read its sources](example/sources.md) · [See the caveats](example/checks.md)
 
+## Production rules
+
+[English](docs/news-rules.md) · [Lietuviškai](docs/naujienu-taisykles.md)
+
+The Lithuanian edition is **Žinių košė**. It uses a Lithuanian voice adapter, not the default English narration.
+
 ## Editorial standard
 
 Clarity comes first. Report the news in plain language. No jokes, puns, punchlines, comic asides or visual gags. Open with what changed and who is affected. Close with a useful fact or limitation. Every illustration must explain the reporting. The historical sample contains jokes. Use the [current editorial rules](EDITING.md) for new reports.
