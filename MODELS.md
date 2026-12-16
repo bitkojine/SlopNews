@@ -2,7 +2,7 @@
 
 Ask what the viewer should recognize with the sound off and all labels hidden. A chip fabrication story might open on a roofline with ventilation stacks, then cut to a package with rows of contact pins. A new label on a generic screen would miss both ideas.
 
-Before writing takes, plan a different silhouette and moving detail for each story. Use two or more models per story when the reporting has distinct beats. Build at least one original model for every story, including follow-ups. Never copy a model from a past edition or another story. Reuse the lighting, materials and primitives freely.
+Write the facts first. For each model, state which fact it explains. Show the product, the change or its direct effect. Avoid visual jokes and incidental nouns in examples. At the close, return to the subject or the key result. Add a second model only when it improves understanding. Build at least one original model for every story, including follow-ups. Never copy a model from a past edition or another story. Reuse the lighting, materials and primitives freely.
 
 ## Authoring
 

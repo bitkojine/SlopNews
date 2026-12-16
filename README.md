@@ -6,11 +6,15 @@ I wanted to know what was happening in tech without opening X. I ended up buildi
 
 [Watch the original episode (MP4, 13 MB)](https://raw.githubusercontent.com/bitkojine/SlopNews/main/docs/episode.mp4) · [Read its sources](example/sources.md) · [See the caveats](example/checks.md)
 
+## Editorial standard
+
+Clarity comes first. Report the news in plain language. No jokes, puns, punchlines, comic asides or visual gags. Open with what changed and who is affected. Close with a useful fact or limitation. Every illustration must explain the reporting. The historical sample contains jokes. Use the [current editorial rules](EDITING.md) for new reports.
+
 ## Point your agent here
 
 Paste this into Codex, Claude Code or another coding agent with web and shell access.
 
-> Read https://raw.githubusercontent.com/bitkojine/SlopNews/main/docs/skill.md and make me today's SlopNews. Research six tech stories, render the 200-second video and return it privately with captions and sources.
+> Read https://raw.githubusercontent.com/bitkojine/SlopNews/main/docs/skill.md and make me today's SlopNews. Explain six verified tech stories clearly, without jokes. Render the 200-second video and return it privately with captions and sources.
 
 Add something like “Focus on European startups. Skip crypto. Call it Compile This.” If you just want to test the machinery, ask it to render the bundled example instead.
 

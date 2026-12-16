@@ -9,7 +9,18 @@ cp example/{episode.json,checks.md,sources.md} "$issue/"
 echo "$issue"
 ```
 
-## Art comes first
+## Editorial standard
+
+Clarity comes first. Report the news in plain language. No jokes, puns, punchlines, comic asides or visual gags. Open with what changed and who is affected. Close with a useful fact or limitation. Every illustration must explain the reporting.
+
+1. Write one sentence stating the verified change for each story. Put it first. Follow with the evidence, who is affected and why it matters. Attribute estimates and distinguish plans from completed events.
+2. Use short spoken sentences and familiar words. Explain acronyms. Give numbers their units and comparisons their baselines. Use numerals on screen for prices, dates and measurements, and check that they match the spoken values. Let pace come from concise writing. If the script runs short, add verified context or useful qualifications.
+3. Write direct statements for the opening headlines, first and last take of each report, and both logo cards. Avoid rhetorical questions throughout. Use a neutral sign-off such as “That’s SlopNews.”
+4. Review the narration alone, then the visuals without sound. Remove anything that distracts from the subject or creates a false impression. For example, a report on the Echo Show 16 could open with “Amazon has started shipping the Echo Show 16.” Show the display, then illustrate how an email becomes a calendar entry. A school bus suggests a transport story and should be removed.
+
+The archive preserves older writing for reproducibility. Use its timing and file structure only.
+
+## Plan visuals after reporting
 
 The three copied files provide the timing and reporting structure. **Create a fourth file, models.json, from scratch.** Follow [the model guide](MODELS.md). Sketch the visual idea for each report before assigning its takes. Delete the old labels dictionary. Replace all prop references. The example is a replay of a historical edition and cannot supply models to a new one.
 
@@ -23,12 +34,12 @@ A launch price can expire. An approval may cover only supervised use. Five sites
 
 The mixer still uses fixed cue positions. Keep all 52 takes in playback order. Replace all example content, including optional overrides. A safe way to start is to retain only chapter numbers and write fresh take objects.
 
-- Set date, the two short brand words, three cover prop IDs, seven heads and seven credits. Index zero is the teaser chapter. Use a short source credit on each teaser. The first two takes tease the stories. The third and last play over logo cards. Rewrite their spoken names too.
+- Set date, the two short brand words, three cover prop IDs, seven heads and seven credits. Index zero is the teaser chapter. Use a short source credit on each teaser. The first two takes summarize two verified changes. The third and last play over logo cards. Rewrite their spoken names too.
 - Keep chapters 0 through 6 contiguous and in order. Start with the example distribution. Keep the sign-off in chapter 6. Use about 195–215 seconds of raw English speech. Aim for similar take lengths to the sample.
 - Each take needs a chapter number, prop and text. Use | for a line break and ~ for a caption change. Use up to three short rows per caption. Example follows.
 
 ```json
-{"chapter":1,"prop":"your_new_model","text":"Who can use it?~Start with|the fine print."}
+{"chapter":1,"prop":"your_new_model","text":"The update adds|a setting to disable~generative AI tools."}
 ```
 
 - Optional credit overrides the chapter source. Optional captions and props arrays supply one item per caption. Captions change only the display. They can silently contradict the voice. Remove them when rewriting. The first teaser also supports the archive's special two-caption split.
@@ -43,7 +54,7 @@ bash build.sh "$issue" preview
 bash build.sh "$issue" render
 ```
 
-Each command prints a new output directory. Review SlopNews-Preview.jpg and bulletin/props.jpg before rendering. Edit the input directory, never the temporary copy. Check bulletin/times for synthesized lengths. Voice tempo must fall strictly between 0.95 and 1.22. Shorten rushed scripts or add useful context to short ones. For a caption timing failure, simplify the affected take. The internal ID shown in an assertion maps to a playback position via the order list in engine/show.py.
+Each command prints a new output directory. Read Editorial.tsv for every spoken take, caption and visual assignment. Preflight rejects question marks in speech or caption overrides on headlines, story leads, closes and branding for new editions. It cannot judge humor or relevance. Review every Storyboard-*.jpg page left to right, top to bottom. These pages show the cover, logo cards and a sample of every caption with the selected model. Compare them to the reporting and inspect bulletin/props.jpg before rendering. SlopNews-Preview.jpg alone skips shots. Edit the input directory, never the temporary copy. Check bulletin/times for synthesized lengths. Voice tempo must fall strictly between 0.95 and 1.22. Shorten rushed scripts or add useful context to short ones. For a caption timing failure, simplify the affected take. The internal ID shown in an assertion maps to a playback position via the order list in engine/show.py.
 
 The final build checks both MP4s and their matching SRTs. The default file must pass `python verify.py path/to/SlopNews.mp4 200 --exact --stage --delivery`. Keep the larger SlopNews-Master.mp4 for editing. Return the preview-safe SlopNews.mp4 first.
 

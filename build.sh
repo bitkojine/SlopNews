@@ -20,13 +20,16 @@ export LP_NUM_THREADS=2 OMP_NUM_THREADS=2
 python test_stage.py
 python test_models.py
 python test_delivery.py
+python test_editorial.py
 python preflight.py "$db"
+python editorial.py
 [[ $mode != check ]] || exit 0
 bash "$root/assets/get.sh"
 mkdir bulletin
 for asset in font.ttf voices.bin kokoro.onnx; do ln -s "$root/assets/$asset" .; done
 python props.py
 python show.py
+python storyboard.py
 [[ $mode == render ]] || exit 0
 python anchor.py >bulletin/times
 python mixshow.py
