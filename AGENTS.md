@@ -9,3 +9,11 @@ For each new report design original models using [MODELS.md](MODELS.md). Keep th
 Deliver SlopNews.mp4 first after the --delivery size check. Preserve SlopNews-Master.mp4 for editing. Keep the 46,000,000 byte cap even when the master is much larger.
 
 Before rendering a fresh edition, declare every arrow and pointer, visually inspect its preview and storyboard shots, and record the review as described in MODELS.md. For each spoken “live,” set its contextual pronunciation in the take; see EDITING.md. Do not change caption spelling.
+
+## Performance: benchmark before choosing Rust
+
+Profile the actual SlopNews workflow first. Prototype a release-build Rust version for a measured hot path when there is plausible room to improve it. Keep Rust only when it delivers a repeatable, meaningful speedup on representative workloads without an unjustified increase in peak memory. If the gain is noise, disappears in the affected pipeline run, or comes at an unacceptable memory cost, keep the simpler implementation in whatever language fits. Apply the same speed and memory checks to non-Rust performance changes. Do not rewrite code just to change languages.
+
+- Compare the current implementation and candidate on the same machine, inputs, settings, thread count, and output quality. Measure the changed stage and the affected end-to-end command, not just an isolated microbenchmark. Include startup cost and distinguish cold and warm runs where relevant. Keep external downloads out of timing unless they are the stage being tested.
+- Run multiple trials (aim for at least five per implementation) and log the individual wall-clock times, median and spread, and peak memory. For commands with multiple processes, measure peak memory for the whole run with an isolated cgroup or document the limits of the measurement rather than presenting one process's peak as the pipeline's total.
+- Put a reproducible record in `docs/benchmarks/` with the command, public or synthetic fixture, commits, environment, timings, peak memory, and ship-or-keep decision. Run the existing correctness checks and preserve the output contract, including duration and visual/audio checks for render changes. Never report a speedup you didn't measure.
