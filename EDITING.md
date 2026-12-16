@@ -85,3 +85,22 @@ python verify.py "$dest/SlopNews.mp4" 200 --exact --stage --delivery
 ## The black bar regression
 
 The first caption frame shrinks an 800 px tile to 756 px. An out-of-bounds crop used to add 22 black pixels at both edges. paste_on_stage now intersects the tile with the real viewport. test_stage.py exercises the spring entry and boundary sizes. stage_check.py samples both edges on **every decoded frame**. It targets this specific problem. If the stage moves or the palette changes, update the sample region and test against a known failure.
+
+
+## Episode timing
+
+Start a timing log when research begins. Put it in the working edition so check, preview, render and manual steps share a single log:
+
+```bash
+export SLOPNEWS_TIMING_LOG="$(realpath -m "$issue/Timing.jsonl")"
+start=$(date -u +%FT%T.%NZ)
+# Research, verify and shortlist the stories here.
+python engine/timing.py record research "$start" "$(date -u +%FT%T.%NZ)"
+# The build records substeps, elapsed time and exit status, even on failure.
+bash build.sh "$issue" preview
+python engine/timing.py report > "$issue/Timing.md"
+```
+
+Record research and verification, script editing, model design, visual inspections, fixes and failed attempts, final playback checks, packaging and uploads, and handoff. Use meaningful separate labels for separate stages; record a retry rather than overwriting the first attempt. Add a note if a time is reconstructed or a phase overlapped another. Do not invent times. Automate shell-based steps with `python engine/timing.py run phase -- command` where convenient.
+
+The build records its own setup, checks, assets, preview, speech, mix, models, frame composition, encode, and verification. Each build has a distinct run ID. Without an explicit log path, the default is `Timing.jsonl` in that run's output directory; keep the episode-level log when there are multiple runs. Build totals and finishing totals contain their substeps. Use the root elapsed span to judge overall time, not the sum of overlapping entries. Share the report privately with the deliverables and retain the JSONL for comparison. Add handoff timing after the send is verified.

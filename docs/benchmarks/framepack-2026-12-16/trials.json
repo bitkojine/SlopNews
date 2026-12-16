@@ -1,0 +1,77 @@
+{
+  "pinned-1-packed-python": {
+    "seconds": 7.336,
+    "peak_summed_rss_bytes": 783958016,
+    "exit": 0
+  },
+  "pinned-1-python": {
+    "seconds": 9.818,
+    "peak_summed_rss_bytes": 736817152,
+    "exit": 0
+  },
+  "pinned-1-rust": {
+    "seconds": 8.262,
+    "peak_summed_rss_bytes": 747667456,
+    "exit": 0
+  },
+  "pinned-2-packed-python": {
+    "seconds": 7.704,
+    "peak_summed_rss_bytes": 752230400,
+    "exit": 0
+  },
+  "pinned-2-python": {
+    "seconds": 7.833,
+    "peak_summed_rss_bytes": 738463744,
+    "exit": 0
+  },
+  "pinned-2-rust": {
+    "seconds": 7.837,
+    "peak_summed_rss_bytes": 748523520,
+    "exit": 0
+  },
+  "pinned-3-packed-python": {
+    "seconds": 7.744,
+    "peak_summed_rss_bytes": 764375040,
+    "exit": 0
+  },
+  "pinned-3-python": {
+    "seconds": 8.059,
+    "peak_summed_rss_bytes": 778092544,
+    "exit": 0
+  },
+  "pinned-3-rust": {
+    "seconds": 7.207,
+    "peak_summed_rss_bytes": 747257856,
+    "exit": 0
+  },
+  "pinned-4-packed-python": {
+    "seconds": 8.848,
+    "peak_summed_rss_bytes": 759095296,
+    "exit": 0
+  },
+  "pinned-4-python": {
+    "seconds": 7.838,
+    "peak_summed_rss_bytes": 744525824,
+    "exit": 0
+  },
+  "pinned-4-rust": {
+    "seconds": 8.016,
+    "peak_summed_rss_bytes": 763838464,
+    "exit": 0
+  },
+  "pinned-5-packed-python": {
+    "seconds": 8.726,
+    "peak_summed_rss_bytes": 751947776,
+    "exit": 0
+  },
+  "pinned-5-python": {
+    "seconds": 8.0,
+    "peak_summed_rss_bytes": 741343232,
+    "exit": 0
+  },
+  "pinned-5-rust": {
+    "seconds": 7.355,
+    "peak_summed_rss_bytes": 741625856,
+    "exit": 0
+  }
+}
