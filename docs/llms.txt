@@ -6,3 +6,4 @@
 - [Setup and limits](https://github.com/bitkojine/SlopNews#readme)
 - [Episode format](https://github.com/bitkojine/SlopNews/blob/main/EDITING.md)
 - [Example inputs](https://github.com/bitkojine/SlopNews/tree/main/example)
+- [Original 3D models](https://github.com/bitkojine/SlopNews/blob/main/MODELS.md)

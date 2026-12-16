@@ -11,3 +11,4 @@ assets/*.ttf
 .DS_Store
 assets/*.part
 work/
+.slopnews-geometry.sqlite*

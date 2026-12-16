@@ -9,6 +9,10 @@ cp example/{episode.json,checks.md,sources.md} "$issue/"
 echo "$issue"
 ```
 
+## Art comes first
+
+The three copied files provide the timing and reporting structure. **Create a fourth file, models.json, from scratch.** Follow [the model guide](MODELS.md). Sketch the visual idea for each report before assigning its takes. Delete the old labels dictionary. Replace all prop references. The example is a replay of a historical edition and cannot supply models to a new one.
+
 ## Reporting
 
 Replace both Markdown files. In sources.md write the edition date, disclose synthetic narration and illustrative graphics, then supply six headings like `## 00:00  Story title` in order. Keep the two spaces after the timestamp. The mixer rewrites chapter times. Include actual HTTPS links in each section. In checks.md map each claim to evidence and record when you checked it, uncertainty, contrary evidence and corrections. This file is appended to the viewer's source document. Keep private notes elsewhere.
@@ -24,11 +28,11 @@ The mixer still uses fixed cue positions. Keep all 52 takes in playback order. R
 - Each take needs a chapter number, prop and text. Use | for a line break and ~ for a caption change. Use up to three short rows per caption. Example follows.
 
 ```json
-{"chapter":1,"prop":"code","text":"Who can use it?~Start with|the fine print."}
+{"chapter":1,"prop":"your_new_model","text":"Who can use it?~Start with|the fine print."}
 ```
 
 - Optional credit overrides the chapter source. Optional captions and props arrays supply one item per caption. Captions change only the display. They can silently contradict the voice. Remove them when rewriting. The first teaser also supports the archive's special two-caption split.
-- Available props are paper, stack, scan, report, phone, digits, cab, ticket, map, wheel, flag, alert, mac, calendar, wave, clock, paddle, ball, bot, fast and code. Change every value in labels, including numbers, time comparisons, month and place. Keep strings short. Check the rendered props against the reporting. New geometry requires engine/props.py.
+- Assign each report original local models. Make the three cover choices from three distinct reports. Use the same story’s models in its teaser.
 - Review English pronunciation substitutions in engine/anchor.py, especially acronyms. The two-part wordmark is editable. Filenames and visual style stay SlopNews.
 
 ## Build and repair

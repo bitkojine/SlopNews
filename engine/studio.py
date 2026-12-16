@@ -18,7 +18,7 @@ out vec2 uv;
 uniform vec2 size;
 void main(){
  P=(M*vec4(pos,1)).xyz;
- N=mat3(M)*nor;
+ N=transpose(inverse(mat3(M)))*nor;
  uv=pos.xy/size*vec2(1,-1)+.5;
  gl_Position=vec4(P.xy/4.,-P.z*.15,1.-P.z*.053);
 }""",

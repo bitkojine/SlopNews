@@ -23,7 +23,7 @@ Add something like “Focus on European startups. Skip crypto. Call it Compile T
 | Local voice synthesis, a generated soundtrack, animated 3D props, captions and a vertical MP4 | Bring a capable agent or write the edition yourself. This repository contains no news gathering service. |
 | A prompt and an editable example | Your agent has to find, read and judge sources. There is no live X integration, shared feed, automatic correction service or scheduler. |
 | Timing, stream and stage checks | Review the claims, pronunciation, pacing and every visual. A URL can pass the checks and still be wrong. |
-| A two-part title and editable labels | Work within 52 fixed takes, an English voice and a small prop library. New visuals can mean writing Python. |
+| A two-part title and [a 3D model format](MODELS.md) | Design fresh geometry for each story in models.json. The renderer supplies the lighting and animation. You still have 52 fixed takes and an English voice. |
 
 The one-prompt experience depends on your agent. I can't promise it will finish unattended. A fresh topic may take several rewrites. A chat window without command execution cannot render this. No hosted GPU, account or SlopNews API key is required. Your agent, web access and compute may still cost money. Nothing posts to social media.
 
@@ -44,7 +44,7 @@ bash build.sh example preview
 bash build.sh example render
 ```
 
-Check runs input and stage tests. Preview downloads about 120 MB of checksummed assets and creates a cover and sample sheets. Render repeats preview, synthesizes the voice, fits the clock and encodes 4,800 frames. Allow several minutes or longer on CPU. Each run creates a new directory under output/. Keep an eye on disk use. No automatic cleanup runs.
+Check runs input, geometry and stage tests. Only the archived example can use its old props. Every fresh report requires new 3D models. The local history checks for repeated layouts within this checkout. Review the visuals yourself for near copies. Preview downloads about 120 MB of checksummed assets and creates a cover and sample sheets. Render repeats preview, synthesizes the voice, fits the clock and encodes 4,800 frames. Allow several minutes or longer on CPU. Each run creates a new directory under output/. Keep an eye on disk use. No automatic cleanup runs.
 
 Look for SlopNews.mp4, SlopNews.srt, SlopNews-Cover.jpg and SlopNews-Sources.md in the printed render directory. **[Make a fresh edition](EDITING.md)** when the sample works.
 

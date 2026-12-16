@@ -217,7 +217,7 @@ shadow = Image.fromarray(
 
 @lru_cache(140)
 def art(obj, j):
-    return Image.open(f"bulletin/{obj}{j}.jpg").convert("RGB")
+    return Image.open(f"bulletin/{obj}_{j}.jpg").convert("RGB")
 
 
 def place(frame, obj, j, age, duration):
@@ -298,7 +298,7 @@ def preview():
         else:
             ch, obj, _ = script[i]
             im = base(i, lineparts(i)[-1], int(ch))
-            place(im, obj, 11, 14, 24)
+            place(im, secondary.get(i, [obj])[-1], 11, 14, 24)
         out.paste(im.resize((270, 480)), (k % 4 * 270, k // 4 * 480))
     out.save("SlopNews-Preview.jpg", quality=94)
 

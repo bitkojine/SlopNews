@@ -12,11 +12,14 @@ out=$(mktemp -d "$root/output/run-XXXXXX")
 echo "Working directory: $out"
 cp "$root"/engine/{*.py,finish-slop.sh} "$out/"
 cp -- "$episode"/{episode.json,checks.md,sources.md} "$out/"
+if [[ -f "$episode/models.json" ]]; then cp -- "$episode/models.json" "$out/"; fi
+db="$root/.slopnews-geometry.sqlite"
 cd "$out"
 unset PYTHONOPTIMIZE
 export LP_NUM_THREADS=2 OMP_NUM_THREADS=2
 python test_stage.py
-python preflight.py
+python test_models.py
+python preflight.py "$db"
 [[ $mode != check ]] || exit 0
 bash "$root/assets/get.sh"
 mkdir bulletin
@@ -30,3 +33,4 @@ python props.py render
 python show.py render
 bash finish-slop.sh
 python "$root/verify.py" SlopNews.mp4 200 --exact --stage
+python models.py "$db"
