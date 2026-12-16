@@ -12,6 +12,8 @@ out=$(mktemp -d "$root/output/run-XXXXXX")
 echo "Working directory: $out"
 cp "$root"/engine/{*.py,finish-slop.sh} "$out/"
 cp -- "$episode"/{episode.json,checks.md,sources.md} "$out/"
+if [[ -f "$episode/stories.json" ]]; then cp -- "$episode/stories.json" "$out/"; fi
+if [[ -n ${SLOPNEWS_STATE:-} ]]; then export SLOPNEWS_STATE="$(realpath -m "$SLOPNEWS_STATE")"; fi
 if [[ -f "$episode/models.json" ]]; then cp -- "$episode/models.json" "$out/"; fi
 db="$root/.slopnews-geometry.sqlite"
 cd "$out"
@@ -23,6 +25,7 @@ python test_delivery.py
 python test_editorial.py
 python preflight.py "$db"
 python editorial.py
+python "$root/newsroom.py" check "$out"
 [[ $mode != check ]] || exit 0
 bash "$root/assets/get.sh"
 mkdir bulletin
@@ -30,6 +33,7 @@ for asset in font.ttf voices.bin kokoro.onnx; do ln -s "$root/assets/$asset" .; 
 python props.py
 python show.py
 python storyboard.py
+python "$root/newsroom.py" preview "$out"
 [[ $mode == render ]] || exit 0
 python anchor.py >bulletin/times
 python mixshow.py
@@ -39,3 +43,4 @@ bash finish-slop.sh
 python "$root/verify.py" SlopNews-Master.mp4 200 --exact --stage
 python "$root/verify.py" SlopNews.mp4 200 --exact --stage --delivery
 python models.py "$db"
+python "$root/newsroom.py" render "$out"

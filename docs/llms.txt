@@ -7,3 +7,4 @@
 - [Episode format](https://github.com/bitkojine/SlopNews/blob/main/EDITING.md)
 - [Example inputs](https://github.com/bitkojine/SlopNews/tree/main/example)
 - [Original 3D models](https://github.com/bitkojine/SlopNews/blob/main/MODELS.md)
+- [Fresh stories and local history](https://github.com/bitkojine/SlopNews/blob/main/NEWSROOM.md)

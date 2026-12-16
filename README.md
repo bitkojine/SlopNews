@@ -18,13 +18,17 @@ Paste this into Codex, Claude Code or another coding agent with web and shell ac
 
 Add something like “Focus on European startups. Skip crypto. Call it Compile This.” If you just want to test the machinery, ask it to render the bundled example instead.
 
+## Fresh stories across episodes
+
+Run `python newsroom.py history` and `python newsroom.py leads` to review past reporting and get recent leads from 15 feeds. SlopNews remembers stories once their models reach preview. A follow-up needs a verified change and later evidence. Keep your local history between runs. Read [how to choose six fresh stories](NEWSROOM.md) before making a new edition. Automated matching can miss paraphrases or flag unrelated events.
+
 ## How well does it actually work?
 
 **This is an experimental production kit. There is one worked example.** The episode dated 16 December 2026 started with human-selected leads, agent research and a lot of editing. The video above is the corrected original export. Running the example tomorrow will still give you those same six stories.
 
 | What you get | What you still have to do |
 | --- | --- |
-| Local voice synthesis, a generated soundtrack, animated 3D props, captions and a vertical MP4 | Bring a capable agent or write the edition yourself. This repository contains no news gathering service. |
+| Local voice synthesis, a generated soundtrack, animated 3D props, captions and a vertical MP4 | Bring a capable agent or write the edition yourself. Feed discovery runs locally on demand. |
 | A prompt and an editable example | Your agent has to find, read and judge sources. There is no live X integration, shared feed, automatic correction service or scheduler. |
 | Timing, stream and stage checks | Review the claims, pronunciation, pacing and every visual. A URL can pass the checks and still be wrong. |
 | A two-part title and [a 3D model format](MODELS.md) | Design fresh geometry for each story in models.json. The renderer supplies the lighting and animation. You still have 52 fixed takes and an English voice. |

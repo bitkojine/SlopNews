@@ -12,3 +12,4 @@ assets/*.ttf
 assets/*.part
 work/
 .slopnews-geometry.sqlite*
+.slopnews/

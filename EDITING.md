@@ -20,9 +20,13 @@ Clarity comes first. Report the news in plain language. No jokes, puns, punchlin
 
 The archive preserves older writing for reproducibility. Use its timing and file structure only.
 
+## Check story history
+
+Follow [NEWSROOM.md](NEWSROOM.md) before choosing events. Create stories.json with six fresh claims and supporting links. Complete the reporting and script, then run `python newsroom.py check "$issue"` before modeling. Existing editions need the story file for a fresh build. The archived example remains replayable.
+
 ## Plan visuals after reporting
 
-The three copied files provide the timing and reporting structure. **Create a fourth file, models.json, from scratch.** Follow [the model guide](MODELS.md). Sketch the visual idea for each report before assigning its takes. Delete the old labels dictionary. Replace all prop references. The example is a replay of a historical edition and cannot supply models to a new one.
+The three copied files provide the timing and reporting structure. **Create models.json, from scratch.** Follow [the model guide](MODELS.md). Sketch the visual idea for each report before assigning its takes. Delete the old labels dictionary. Replace all prop references. The example is a replay of a historical edition and cannot supply models to a new one.
 
 ## Reporting
 
