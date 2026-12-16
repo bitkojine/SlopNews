@@ -19,6 +19,7 @@ unset PYTHONOPTIMIZE
 export LP_NUM_THREADS=2 OMP_NUM_THREADS=2
 python test_stage.py
 python test_models.py
+python test_delivery.py
 python preflight.py "$db"
 [[ $mode != check ]] || exit 0
 bash "$root/assets/get.sh"
@@ -32,5 +33,6 @@ python mixshow.py
 python props.py render
 python show.py render
 bash finish-slop.sh
-python "$root/verify.py" SlopNews.mp4 200 --exact --stage
+python "$root/verify.py" SlopNews-Master.mp4 200 --exact --stage
+python "$root/verify.py" SlopNews.mp4 200 --exact --stage --delivery
 python models.py "$db"

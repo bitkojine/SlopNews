@@ -4,6 +4,10 @@ import json, subprocess, sys
 from pathlib import Path
 
 video = Path(sys.argv[1])
+if "--delivery" in sys.argv:
+    from engine.delivery import check_size
+
+    check_size(video)
 data = json.loads(
     subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_streams", "-of", "json", video]

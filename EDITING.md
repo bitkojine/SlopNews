@@ -45,7 +45,17 @@ bash build.sh "$issue" render
 
 Each command prints a new output directory. Review SlopNews-Preview.jpg and bulletin/props.jpg before rendering. Edit the input directory, never the temporary copy. Check bulletin/times for synthesized lengths. Voice tempo must fall strictly between 0.95 and 1.22. Shorten rushed scripts or add useful context to short ones. For a caption timing failure, simplify the affected take. The internal ID shown in an assertion maps to a playback position via the order list in engine/show.py.
 
-The final build runs `python verify.py path/to/SlopNews.mp4 200 --exact --stage` with the matching SRT beside it. Keep Python assertions enabled. Check the full video for clipped or tiny text, speech, visual accuracy and attribution. The contact sheet samples only one frame per five seconds.
+The final build checks both MP4s and their matching SRTs. The default file must pass `python verify.py path/to/SlopNews.mp4 200 --exact --stage --delivery`. Keep the larger SlopNews-Master.mp4 for editing. Return the preview-safe SlopNews.mp4 first.
+
+For an earlier oversized export, keep the old file intact and use a separate delivery directory. Set `old` to the earlier render directory, then run these commands from the repository root.
+
+```bash
+dest=$(mktemp -d)
+cp "$old/SlopNews.srt" "$dest/"
+python engine/delivery.py "$old/SlopNews.mp4" "$dest/SlopNews.mp4"
+python verify.py "$dest/SlopNews.mp4" 200 --exact --stage --delivery
+```
+ Keep Python assertions enabled. Check the full video for clipped or tiny text, speech, visual accuracy and attribution. The contact sheet samples only one frame per five seconds.
 
 ## The black bar regression
 

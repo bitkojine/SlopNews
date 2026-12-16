@@ -46,7 +46,9 @@ bash build.sh example render
 
 Check runs input, geometry and stage tests. Only the archived example can use its old props. Every fresh report requires new 3D models. The local history checks for repeated layouts within this checkout. Review the visuals yourself for near copies. Preview downloads about 120 MB of checksummed assets and creates a cover and sample sheets. Render repeats preview, synthesizes the voice, fits the clock and encodes 4,800 frames. Allow several minutes or longer on CPU. Each run creates a new directory under output/. Keep an eye on disk use. No automatic cleanup runs.
 
-Look for SlopNews.mp4, SlopNews.srt, SlopNews-Cover.jpg and SlopNews-Sources.md in the printed render directory. **[Make a fresh edition](EDITING.md)** when the sample works.
+**Share SlopNews.mp4 first.** The default delivery file must fit within 46,000,000 bytes for a 48 MB preview limit. It keeps 1080 × 1920 resolution and the full 200 seconds. Small masters pass through unchanged. Larger ones take another encode and may lose fine detail. The file-size check cannot guarantee playback on every host.
+
+Keep SlopNews-Master.mp4 locally for editing. It can exceed the preview limit. Find SlopNews.srt, SlopNews-Cover.jpg and SlopNews-Sources.md alongside both videos in the printed render directory. **[Make a fresh edition](EDITING.md)** when the sample works.
 
 ## Help break it
 
