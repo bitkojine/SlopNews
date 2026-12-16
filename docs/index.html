@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlopNews — Six stories in 200 seconds</title>
+<meta name="description" content="Make a vertical tech news broadcast with your coding agent. Watch a real episode and copy the brief. Free, open-source Linux renderer.">
+<link rel="alternate" type="text/markdown" href="skill.md">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f8f7f1;background:#12152b;font:17px/1.5 Arial,sans-serif}
+main{width:min(1120px,90%);margin:auto}
+header,footer,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header,footer{padding:24px 0;border-bottom:1px solid #383b50}
+a{color:inherit;text-underline-offset:5px}
+a:hover{color:#dfff3a}
+header b{font:bold italic 30px Arial;letter-spacing:-1.6px}
+i{background:#ff4d2a;padding:3px 6px;border-radius:6px;margin-left:4px}
+nav,footer,small{font-size:14px}
+section{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6%;padding:48px 0}
+strong,figcaption{font:bold 12px monospace;letter-spacing:1.5px;text-transform:uppercase}
+strong,em{color:#dfff3a}
+h1{font-size:clamp(54px,6.6vw,92px);line-height:.96;letter-spacing:-.068em;margin:24px 0}
+p{font-size:20px;max-width:510px;color:#d9dce8}
+textarea{width:100%;margin:12px 0 8px;resize:vertical;border-radius:10px;padding:17px;background:#1f233c;color:white;border:1px solid #464a62;font:15px/1.5 monospace;min-height:133px}
+.actions{justify-content:start;flex-wrap:wrap;font-size:15px}
+button{color:#101429;background:#dcff36;font:bold 17px Arial;border:0;border-radius:9px;padding:17px 25px;cursor:pointer}
+button:hover{background:white}
+small{display:block;color:#b5bbd1;margin-top:22px;max-width:490px}
+figure{margin:auto;width:min(100%,330px);text-align:center}
+video{background:#0d1020;display:block;width:100%;aspect-ratio:9/16;border-radius:20px;box-shadow:0 20px 60px #060915;border:1px solid #40445c}
+figcaption{margin-top:20px;color:#c2c6d9}
+footer{border-top:1px solid #383b50;border-bottom:0;color:#bfc3d6;flex-wrap:wrap}
+@media(max-width:800px){section{display:block;padding:36px 0}figure{margin-top:36px}header b{font-size:23px}nav{gap:12px;font-size:13px}textarea{min-height:180px}h1{font-size:clamp(42px,11vw,74px)}.actions{gap:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Slop<i>News</i></b><nav><a href="skill.md">Agent guide</a><a href="https://github.com/bitkojine/SlopNews">GitHub ↗</a></nav></header>
+<section>
+<article>
+<strong>Open source &nbsp; / &nbsp; Experimental</strong>
+<h1>Six stories.<br><em>200 seconds.</em></h1>
+<p>Give your coding agent a news desk. It researches the stories. SlopNews turns its script into a vertical video with 3D animation, narration and captions.</p>
+<label for="brief">Paste this into Codex or Claude Code.</label>
+<textarea spellcheck="false" id="brief">Read https://raw.githubusercontent.com/bitkojine/SlopNews/main/docs/skill.md and make me today's SlopNews. Research six tech stories, render the 200-second video and return it privately with captions and sources.</textarea>
+<div class="actions"><button id="copy" aria-live="polite">Copy prompt</button><a href="https://github.com/bitkojine/SlopNews#readme">What works today?</a></div>
+<small>Edit the prompt to pick a topic. Your agent needs web access and a Linux shell. There’s no live feed yet. Check the reporting before sharing.</small>
+</article>
+<figure><video controls playsinline preload="none" poster="cover.jpg" src="episode.mp4" aria-label="SlopNews episode one"><track kind="captions" src="episode.vtt" srclang="en" label="English"></video>
+<figcaption>Episode 01 &nbsp; / &nbsp; 16 Dec 2026</figcaption></figure>
+</section>
+<footer><span>Made by Robertas Rudys · MIT licensed code</span><nav><a href="https://github.com/bitkojine/SlopNews/tree/main/example">Episode sources</a><a href="episode.mp4" download>Download MP4 ↓</a></nav></footer>
+</main>
+<script>
+const brief=document.querySelector('#brief'), copy=document.querySelector('#copy')
+copy.onclick=async()=>{
+  try {await navigator.clipboard.writeText(brief.value);copy.textContent='Copied ✓'}
+  catch {brief.select();copy.textContent='Selected · Ctrl/Cmd + C'}
+}
+brief.oninput=()=>copy.textContent='Copy prompt'
+</script>
+</body></html>
