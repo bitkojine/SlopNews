@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+episode=${1:-example}
+mode=${2:-preview}
+case "$mode" in
+  check|preview|render) ;;
+  *) echo "Usage: bash build.sh [episode directory] [check|preview|render]"; exit 2 ;;
+esac
+mkdir -p "$root/output"
+out=$(mktemp -d "$root/output/run-XXXXXX")
+echo "Working directory: $out"
+cp "$root"/engine/{*.py,finish-slop.sh} "$out/"
+cp -- "$episode"/{episode.json,checks.md,sources.md} "$out/"
+cd "$out"
+unset PYTHONOPTIMIZE
+export LP_NUM_THREADS=2 OMP_NUM_THREADS=2
+python test_stage.py
+python preflight.py
+[[ $mode != check ]] || exit 0
+bash "$root/assets/get.sh"
+mkdir bulletin
+for asset in font.ttf voices.bin kokoro.onnx; do ln -s "$root/assets/$asset" .; done
+python props.py
+python show.py
+[[ $mode == render ]] || exit 0
+python anchor.py >bulletin/times
+python mixshow.py
+python props.py render
+python show.py render
+bash finish-slop.sh
+python "$root/verify.py" SlopNews.mp4 200 --exact --stage

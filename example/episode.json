@@ -1,0 +1,446 @@
+{
+  "date": "16 DEC 2026",
+  "brand": [
+    "Slop",
+    "News"
+  ],
+  "cover": [
+    "stack",
+    "phone",
+    "cab"
+  ],
+  "labels": {
+    "stack": "ASTRA",
+    "scan": "SCAN",
+    "report": "SALES",
+    "day": "MON",
+    "digits": "10 tries",
+    "phone": "4 / 5",
+    "ticket": "$5",
+    "map": "Miami",
+    "flag": "EU",
+    "alert": "NO.",
+    "mac": "Skydive",
+    "month": "DECEMBER",
+    "event": "Dentist",
+    "clock": "11 → 2 min",
+    "speed": "2× faster",
+    "tokens": "−30% tokens"
+  },
+  "heads": [
+    "THE HEADLINES",
+    "AI & PRIVACY",
+    "MIAMI CYBERCABS",
+    "EU DRIVER ASSIST",
+    "OPENAI SKYDIVE",
+    "AI GAME DESIGN",
+    "GROK BOT"
+  ],
+  "credits": [
+    "",
+    "TechRadar  /  @thijs",
+    "Tesla  /  Miami New Times",
+    "RDW  ·  15 Dec 2026",
+    "OpenAI  /  Axios",
+    "TalkEsport  /  xQc",
+    "Grok Bot  /  Tesla North"
+  ],
+  "takes": [
+    {
+      "chapter": 0,
+      "prop": "cab",
+      "text": "Five bucks. No driver.",
+      "credit": "Miami launch fare  ·  10 Dec 2026",
+      "captions": [
+        "Five bucks.",
+        "No driver."
+      ]
+    },
+    {
+      "chapter": 0,
+      "prop": "paper",
+      "text": "And AI just undid|a paper shredder?",
+      "credit": "Reported demo  /  TechRadar"
+    },
+    {
+      "chapter": 0,
+      "prop": "bot",
+      "text": "This is SlopNews!",
+      "credit": "16 DEC 2026"
+    },
+    {
+      "chapter": 1,
+      "prop": "stack",
+      "text": "In one demo,|GPT-6.3 Astra~reportedly rebuilt|four documents~in twenty minutes.",
+      "credit": "@thijs  ·  excludes prep time",
+      "captions": [
+        "In one demo,|GPT-6.3 Astra",
+        "reportedly rebuilt|4 documents",
+        "in 20 minutes."
+      ],
+      "props": [
+        "stack",
+        "paper",
+        "stack"
+      ]
+    },
+    {
+      "chapter": 1,
+      "prop": "scan",
+      "text": "What the stopwatch|left out?"
+    },
+    {
+      "chapter": 1,
+      "prop": "scan",
+      "text": "Somebody had to|lay out the pieces~and photograph them|first.",
+      "props": [
+        "paper",
+        "scan"
+      ]
+    },
+    {
+      "chapter": 1,
+      "prop": "paper",
+      "text": "Here's the twist.|The shredder did its job.~The information was|still on the scraps."
+    },
+    {
+      "chapter": 1,
+      "prop": "phone",
+      "text": "In a separate test,|DesignArena says~Astra guessed four|of five phone PINs~from videos with|the screens hidden.",
+      "credit": "DesignArena  ·  5 videos",
+      "captions": [
+        "In a separate test,|DesignArena says",
+        "Astra guessed 4|of 5 phone PINs",
+        "from videos with|the screens hidden."
+      ],
+      "props": [
+        "phone",
+        "phone",
+        "phone"
+      ]
+    },
+    {
+      "chapter": 1,
+      "prop": "digits",
+      "text": "The catch? It got up|to ten guesses each.",
+      "credit": "DesignArena  ·  5 videos",
+      "captions": [
+        "The catch? It got up|to 10 guesses each."
+      ]
+    },
+    {
+      "chapter": 1,
+      "prop": "phone",
+      "text": "And no, that doesn't|mean your phone|was hacked.~The test measured|guesses from video.",
+      "credit": "DesignArena  /  India Today",
+      "captions": [
+        "And no, that doesn’t mean|your phone was hacked.",
+        "The test measured|guesses from video."
+      ]
+    },
+    {
+      "chapter": 1,
+      "prop": "phone",
+      "text": "Five videos tell us|very little~about how often|that would work.",
+      "credit": "DesignArena  /  India Today"
+    },
+    {
+      "chapter": 1,
+      "prop": "stack",
+      "text": "Two viral demos.|Neither one is an|independent audit.",
+      "credit": "TechRadar  /  India Today"
+    },
+    {
+      "chapter": 2,
+      "prop": "ticket",
+      "text": "Miami riders got|a five dollar launch fare~on Tesla's Cybercab.",
+      "credit": "NBC Miami  ·  10 Dec 2026",
+      "captions": [
+        "Miami riders got|a $5 launch fare",
+        "on Tesla’s Cybercab."
+      ]
+    },
+    {
+      "chapter": 2,
+      "prop": "cab",
+      "text": "The service launched|in Miami on December tenth.~Tesla already had|rides in Texas.",
+      "credit": "NBC Miami  /  Tesla"
+    },
+    {
+      "chapter": 2,
+      "prop": "cab",
+      "text": "Two seats,|no steering wheel,~and no driver|up front.",
+      "props": [
+        "cab",
+        "cab"
+      ]
+    },
+    {
+      "chapter": 2,
+      "prop": "map",
+      "text": "The service covers|parts of Miami,~and Tesla says|prices can change.",
+      "props": [
+        "map",
+        "ticket"
+      ]
+    },
+    {
+      "chapter": 2,
+      "prop": "ticket",
+      "text": "But what does that trip|actually cost Tesla?~The fare doesn't|tell us."
+    },
+    {
+      "chapter": 2,
+      "prop": "ticket",
+      "text": "The real question is|what that ride costs~once the promotion|ends."
+    },
+    {
+      "chapter": 3,
+      "prop": "wheel",
+      "text": "Meanwhile, Europe|just approved~a very different|kind of driving."
+    },
+    {
+      "chapter": 3,
+      "prop": "flag",
+      "text": "On December fifteenth,|Tesla Assisted Driving~got the green light|across all twenty-seven~European Union|countries.",
+      "captions": [
+        "On December 15,|Tesla Assisted Driving",
+        "got the green light|across all 27",
+        "European Union|countries."
+      ],
+      "props": [
+        "flag",
+        "wheel",
+        "flag"
+      ]
+    },
+    {
+      "chapter": 3,
+      "prop": "flag",
+      "text": "The Netherlands|approved it back in April.~Now the decision|covers the entire EU."
+    },
+    {
+      "chapter": 3,
+      "prop": "flag",
+      "text": "The Dutch regulator|says it spent~more than eighteen|months testing it."
+    },
+    {
+      "chapter": 3,
+      "prop": "alert",
+      "text": "The name matters here.|Tesla used to call this~Full Self Driving,|Supervised.",
+      "props": [
+        "wheel",
+        "flag"
+      ]
+    },
+    {
+      "chapter": 3,
+      "prop": "wheel",
+      "text": "That last word is|doing a lot of work."
+    },
+    {
+      "chapter": 3,
+      "prop": "wheel",
+      "text": "So can you take a nap|on the way to work?"
+    },
+    {
+      "chapter": 3,
+      "prop": "alert",
+      "text": "Absolutely not."
+    },
+    {
+      "chapter": 3,
+      "prop": "wheel",
+      "text": "You're still responsible,~and you have to be ready|to take over immediately.",
+      "props": [
+        "wheel",
+        "wheel"
+      ]
+    },
+    {
+      "chapter": 4,
+      "prop": "wave",
+      "text": "Now your Mac can|take orders."
+    },
+    {
+      "chapter": 4,
+      "prop": "wave",
+      "text": "It's called Skydive.|Tell it what you want,~and it clicks and types|on your Mac.",
+      "props": [
+        "mac",
+        "wave"
+      ]
+    },
+    {
+      "chapter": 4,
+      "prop": "calendar",
+      "text": "A reporter at Axios|used it to book~a dental appointment|and write a column~without touching|the keyboard.",
+      "credit": "Ina Fried  /  Axios",
+      "props": [
+        "calendar",
+        "calendar",
+        "mac"
+      ]
+    },
+    {
+      "chapter": 4,
+      "prop": "clock",
+      "text": "In OpenAI's desktop|tests, tasks went~from eleven minutes|to about two,~with similar accuracy.",
+      "credit": "OpenAI  ·  desktop tests",
+      "props": [
+        "mac",
+        "clock",
+        "clock"
+      ]
+    },
+    {
+      "chapter": 4,
+      "prop": "clock",
+      "text": "That's time to finish|a task,~not just time to|move the cursor.",
+      "credit": "OpenAI  ·  desktop tests"
+    },
+    {
+      "chapter": 4,
+      "prop": "mac",
+      "text": "Both versions used|the same model.~The big change|was speed."
+    },
+    {
+      "chapter": 4,
+      "prop": "mac",
+      "text": "You can interrupt it|with your mouse.~And if a website|takes forever to load,~congratulations,|you both get to wait.",
+      "props": [
+        "mac",
+        "wave",
+        "mac"
+      ]
+    },
+    {
+      "chapter": 4,
+      "prop": "mac",
+      "text": "One catch for those|of us in Europe."
+    },
+    {
+      "chapter": 4,
+      "prop": "flag",
+      "text": "At launch, individual|Pro users in the EU~were left out.",
+      "credit": "OpenAI  ·  14 Dec 2026"
+    },
+    {
+      "chapter": 4,
+      "prop": "flag",
+      "text": "Business Premium|rolled out wherever~ChatGPT is available.",
+      "credit": "OpenAI Help Center"
+    },
+    {
+      "chapter": 5,
+      "prop": "paddle",
+      "text": "And the wildest|job swap this week?"
+    },
+    {
+      "chapter": 5,
+      "prop": "ball",
+      "text": "Streamer xQc|is making a prototype~called Pong Master|in Unreal Engine Five."
+    },
+    {
+      "chapter": 5,
+      "prop": "ball",
+      "text": "Before the ping pong|game, he was already~trying out ideas|in Roblox.",
+      "credit": "TalkEsport  ·  Dec 16"
+    },
+    {
+      "chapter": 5,
+      "prop": "paddle",
+      "text": "To get the character|to move like him,~he put on a motion|capture suit~and recorded his|own swings.",
+      "props": [
+        "ball",
+        "paddle",
+        "paddle"
+      ]
+    },
+    {
+      "chapter": 5,
+      "prop": "ball",
+      "text": "He outsourced|the coding~and hired himself|as the animation team."
+    },
+    {
+      "chapter": 6,
+      "prop": "bot",
+      "text": "Grok Bot just|rediscovered programming."
+    },
+    {
+      "chapter": 6,
+      "prop": "report",
+      "text": "Say you ask it for|the same sales report~every Monday."
+    },
+    {
+      "chapter": 6,
+      "prop": "report",
+      "text": "Picture the routine.|Pull the numbers,~compare them with|last week,~then email the team.",
+      "credit": "Illustrative example",
+      "props": [
+        "report",
+        "report",
+        "bot"
+      ]
+    },
+    {
+      "chapter": 6,
+      "prop": "code",
+      "text": "Instead of figuring out|the steps every week,~it can turn them into|a reusable script.",
+      "props": [
+        "report",
+        "code"
+      ]
+    },
+    {
+      "chapter": 6,
+      "prop": "fast",
+      "text": "The team says routines|run twice as fast,~with thirty percent|fewer tokens~on complex tasks.",
+      "credit": "Grok Bot claims  ·  complex routines",
+      "captions": [
+        "The team says routines|run twice as fast,",
+        "with 30%|fewer tokens",
+        "on complex tasks."
+      ],
+      "props": [
+        "fast",
+        "fast",
+        "fast"
+      ]
+    },
+    {
+      "chapter": 6,
+      "prop": "fast",
+      "text": "Those are Grok's|own figures.~Your mileage may vary."
+    },
+    {
+      "chapter": 6,
+      "prop": "code",
+      "text": "And a smaller token|count doesn't mean~your monthly bill|just dropped by thirty percent.",
+      "credit": "Analysis  /  Grok Bot"
+    },
+    {
+      "chapter": 6,
+      "prop": "bot",
+      "text": "So after all that|work on artificial|intelligence,~what did we discover?",
+      "captions": [
+        "So after all that work|on artificial intelligence,",
+        "what did we discover?"
+      ]
+    },
+    {
+      "chapter": 6,
+      "prop": "code",
+      "text": "Sometimes, you should|just write a script."
+    },
+    {
+      "chapter": 6,
+      "prop": "bot",
+      "text": "That's SlopNews!",
+      "credit": "16 DEC 2026",
+      "captions": [
+        "That’s SlopNews!"
+      ]
+    }
+  ]
+}

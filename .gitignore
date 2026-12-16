@@ -1,0 +1,13 @@
+.venv/
+output/
+__pycache__/
+.ruff_cache/
+assets/*.bin
+assets/*.onnx
+assets/*.ttf
+*.mp4
+*.wav
+.env
+.DS_Store
+assets/*.part
+work/
