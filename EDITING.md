@@ -1,0 +1,48 @@
+# Make an edition
+
+Use the [README](README.md) setup first. Work from the repository root in an activated environment. Keep the dated example intact.
+
+```bash
+mkdir -p work
+issue=$(mktemp -d work/issue-XXXXXX)
+cp example/{episode.json,checks.md,sources.md} "$issue/"
+echo "$issue"
+```
+
+## Reporting
+
+Replace both Markdown files. In sources.md write the edition date, disclose synthetic narration and illustrative graphics, then supply six headings like `## 00:00  Story title` in order. Keep the two spaces after the timestamp. The mixer rewrites chapter times. Include actual HTTPS links in each section. In checks.md map each claim to evidence and record when you checked it, uncertainty, contrary evidence and corrections. This file is appended to the viewer's source document. Keep private notes elsewhere.
+
+A launch price can expire. An approval may cover only supervised use. Five sites quoting the same demo still give you one demo. Check the original, attribution, geography, date, sample size and comparison baseline. Use “Additional reporting” for stories sourced outside a supplied feed. Preserve that credit in any per-take overrides.
+
+## Edit episode.json
+
+The mixer still uses fixed cue positions. Keep all 52 takes in playback order. Replace all example content, including optional overrides. A safe way to start is to retain only chapter numbers and write fresh take objects.
+
+- Set date, the two short brand words, three cover prop IDs, seven heads and seven credits. Index zero is the teaser chapter. Use a short source credit on each teaser. The first two takes tease the stories. The third and last play over logo cards. Rewrite their spoken names too.
+- Keep chapters 0 through 6 contiguous and in order. Start with the example distribution. Keep the sign-off in chapter 6. Use about 195–215 seconds of raw English speech. Aim for similar take lengths to the sample.
+- Each take needs a chapter number, prop and text. Use | for a line break and ~ for a caption change. Use up to three short rows per caption. Example follows.
+
+```json
+{"chapter":1,"prop":"code","text":"Who can use it?~Start with|the fine print."}
+```
+
+- Optional credit overrides the chapter source. Optional captions and props arrays supply one item per caption. Captions change only the display. They can silently contradict the voice. Remove them when rewriting. The first teaser also supports the archive's special two-caption split.
+- Available props are paper, stack, scan, report, phone, digits, cab, ticket, map, wheel, flag, alert, mac, calendar, wave, clock, paddle, ball, bot, fast and code. Change every value in labels, including numbers, time comparisons, month and place. Keep strings short. Check the rendered props against the reporting. New geometry requires engine/props.py.
+- Review English pronunciation substitutions in engine/anchor.py, especially acronyms. The two-part wordmark is editable. Filenames and visual style stay SlopNews.
+
+## Build and repair
+
+```bash
+bash build.sh "$issue" check
+bash build.sh "$issue" preview
+bash build.sh "$issue" render
+```
+
+Each command prints a new output directory. Review SlopNews-Preview.jpg and bulletin/props.jpg before rendering. Edit the input directory, never the temporary copy. Check bulletin/times for synthesized lengths. Voice tempo must fall strictly between 0.95 and 1.22. Shorten rushed scripts or add useful context to short ones. For a caption timing failure, simplify the affected take. The internal ID shown in an assertion maps to a playback position via the order list in engine/show.py.
+
+The final build runs `python verify.py path/to/SlopNews.mp4 200 --exact --stage` with the matching SRT beside it. Keep Python assertions enabled. Check the full video for clipped or tiny text, speech, visual accuracy and attribution. The contact sheet samples only one frame per five seconds.
+
+## The black bar regression
+
+The first caption frame shrinks an 800 px tile to 756 px. An out-of-bounds crop used to add 22 black pixels at both edges. paste_on_stage now intersects the tile with the real viewport. test_stage.py exercises the spring entry and boundary sizes. stage_check.py samples both edges on **every decoded frame**. It targets this specific problem. If the stage moves or the palette changes, update the sample region and test against a known failure.
