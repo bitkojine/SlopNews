@@ -8,6 +8,8 @@ Before selecting stories read [NEWSROOM.md](NEWSROOM.md). Review the user’s hi
 
 For each new report design original models using [MODELS.md](MODELS.md). Keep the geometry checks enabled. Only replay the old models for the unchanged archive.
 
+Treat the [narration release gate](docs/news-rules.md#narration-release-gate) as stop-ship. Verify intended-use rights and acceptance before any voice swap, then actually listen to the final encode. Do not send an unchecked voice as finished or shareable.
+
 Deliver SlopNews.mp4 first after the --delivery size check. Preserve SlopNews-Master.mp4 for editing. Keep the 46,000,000 byte cap even when the master is much larger.
 
 Before rendering a fresh edition, declare every arrow and pointer, visually inspect its preview and storyboard shots, and record the review as described in MODELS.md. For each spoken “live,” set its contextual pronunciation in the take; see EDITING.md. Do not change caption spelling.
