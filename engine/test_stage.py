@@ -8,6 +8,12 @@ import show
 
 
 class StageTest(unittest.TestCase):
+    def test_optional_blank_credit(self):
+        # Teasers can inherit the empty chapter-zero credit.
+        with patch.object(show, "font") as font:
+            show.text(None, 0, 0, "", 35, "white")
+            font.assert_not_called()
+
     def setUp(self):
         self.background = Image.new("RGB", (1080, 1920), "cornflowerblue")
 

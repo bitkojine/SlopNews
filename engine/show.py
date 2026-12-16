@@ -144,6 +144,8 @@ def font(size):
 
 
 def text(d, x, y, txt, size, color, width=840):
+    if not txt.strip():
+        return
     f = font(min(size, int(width * 100 / font(100).getlength(txt))))
     l, t, r, b = f.getbbox(txt)
     d.text((round(x - (l + r) / 2), round(y - (t + b) / 2)), txt, font=f, fill=color)
