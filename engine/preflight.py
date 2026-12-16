@@ -2,7 +2,9 @@
 
 from show import order, script, secondary, lineparts, heads, credit, Path
 import re, sys
-from models import check
+from models import archived, check
+from pointers import inventory
+from pronunciation import readings
 
 assert len(set(order)) == len(order), "Give repeated takes distinct IDs"
 assert len(heads) == 7 and len(credit) == 7
@@ -36,4 +38,8 @@ for chapter in re.split(
 for i in order:
     assert script[i][2].strip(), i
 check(sys.argv[1])
+if not archived():
+    inventory(Path("."))
+    for number, take in enumerate(edition["takes"], 1):
+        readings(take, number)
 print(len(order), "takes checked. Review the rendered captions against the audio.")

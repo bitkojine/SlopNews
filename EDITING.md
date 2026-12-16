@@ -50,6 +50,16 @@ The mixer still uses fixed cue positions. Keep all 52 takes in playback order. R
 - Assign each report original local models. Make the three cover choices from three distinct reports. Use the same story’s models in its teaser.
 - Review English pronunciation substitutions in engine/anchor.py, especially acronyms. The two-part wordmark is editable. Filenames and visual style stay SlopNews.
 
+### Pronunciation of “live”
+
+Keep the word spelled `live` in the script and captions. Any take containing it must include `live_pronunciations` with one entry per occurrence, in spoken order. Choose from context: `"verb"` for inhabiting or surviving, with the vowel in *give* (“live for a long time”); `"active"` for online, on air, or happening now, with the vowel in *five* (“it’s live in production”, “live stream”). For a take containing both:
+
+```json
+{"chapter":1,"prop":"camera","text":"They live nearby. The feed is live.","live_pronunciations":["verb","active"]}
+```
+
+The preflight rejects missing or mismatched entries. The voice renderer passes the selected phonemes to synthesis; captions are unchanged. Check the synthesized takes in context before delivery, and choose a different wording if the sense or delivery is unclear.
+
 ## Build and repair
 
 ```bash
@@ -58,7 +68,7 @@ bash build.sh "$issue" preview
 bash build.sh "$issue" render
 ```
 
-Each command prints a new output directory. Read Editorial.tsv for every spoken take, caption and visual assignment. Preflight rejects question marks in speech or caption overrides on headlines, story leads, closes and branding for new editions. It cannot judge humor or relevance. Review every Storyboard-*.jpg page left to right, top to bottom. These pages show the cover, logo cards and a sample of every caption with the selected model. Compare them to the reporting and inspect bulletin/props.jpg before rendering. SlopNews-Preview.jpg alone skips shots. Edit the input directory, never the temporary copy. Check bulletin/times for synthesized lengths. Voice tempo must fall strictly between 0.95 and 1.22. Shorten rushed scripts or add useful context to short ones. For a caption timing failure, simplify the affected take. The internal ID shown in an assertion maps to a playback position via the order list in engine/show.py.
+Each command prints a new output directory. New editions need a pointer inventory. If any props contain arrows or pointers, [inspect the dedicated preview sheets and record the review](MODELS.md#review-every-3d-arrow-or-pointer) before running render. Read Editorial.tsv for every spoken take, caption and visual assignment. Preflight rejects question marks in speech or caption overrides on headlines, story leads, closes and branding for new editions. It cannot judge humor or relevance. Review every Storyboard-*.jpg page left to right, top to bottom. These pages show the cover, logo cards and a sample of every caption with the selected model. Compare them to the reporting and inspect bulletin/props.jpg before rendering. SlopNews-Preview.jpg alone skips shots. Edit the input directory, never the temporary copy. Check bulletin/times for synthesized lengths. Voice tempo must fall strictly between 0.95 and 1.22. Shorten rushed scripts or add useful context to short ones. For a caption timing failure, simplify the affected take. The internal ID shown in an assertion maps to a playback position via the order list in engine/show.py.
 
 The final build checks both MP4s and their matching SRTs. The default file must pass `python verify.py path/to/SlopNews.mp4 200 --exact --stage --delivery`. Keep the larger SlopNews-Master.mp4 for editing. Return the preview-safe SlopNews.mp4 first.
 

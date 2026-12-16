@@ -29,6 +29,25 @@ Put **models.json** beside episode.json. Each key is a new local prop ID. Each v
 - Use lowercase IDs starting with a letter, followed by letters, digits or underscores, up to 48 characters total. Set the take's `prop` to an ID from its story. Optional `props` swaps objects on individual captions. Every declared model must actually appear in the report. The opening headlines can preview the objects, and the cover features objects from three different stories. The final logo take needs a valid story-six ID.
 - Write JSON directly or generate it with a local helper for repetitive geometry. The build reads data only. It never imports Python from an edition folder.
 
+### Review every 3D arrow or pointer
+
+Add `pointers.json` beside `models.json`. List **every** model ID. Use `[]` only after confirming the model has no arrows, cursors, pointing hands, or other directional pointers. If it has several, describe each separately, including what its tip should point to. Example:
+
+```json
+{"transfer": ["Left arrow: laptop to router", "Right arrow: router to phone"], "phone": []}
+```
+
+Open every `Pointer-*.jpg` from the preview and the corresponding storyboard shots. At each sampled rotation, look for a connected shaft and head, a readable tip pointing at the intended object, adequate contrast, and no collision, silhouette overlap or clipping. Check moving pointers across the full loop in the final video. Fix or replace any unclear pointer and regenerate the preview before signing off. Automated tests cannot tell whether an arrow reads well.
+
+Record only the pointers actually inspected in a JSON object with the same model IDs and description lists, omitting models with no pointers. After the visual check, run this from the repo root:
+
+```bash
+python engine/pointers.py "$issue" output/run-XXXXXX /path/to/inspected.json
+bash build.sh "$issue" render
+```
+
+The generated `pointer-review.json` is local. Rendering stops on a missing, incomplete, or stale review. Editing story takes, models, pointer declarations or renderer files requires a fresh preview and inspection. No separate sign-off is needed if every model is explicitly arrow-free.
+
 ## What the checks prove
 
 Run `bash build.sh "$issue" check` before the preview. It catches missing geometry, cross-story references and duplicate layouts, even after reordering parts, moving or uniformly scaling the whole object, recoloring, changing text or changing animation. Inspect bulletin/props.jpg and SlopNews-Preview.jpg. Redesign anything visually interchangeable with a previous model. Humans and agents still need to judge meaning and visual similarity.

@@ -8,6 +8,7 @@ from sys import argv
 from math import sin, cos, radians, pi
 from PIL import Image
 from models import archived
+from pointers import preview_plates
 from show import script, secondary, cover_props
 from studio import start, finish, box, mat, F, K
 
@@ -77,6 +78,8 @@ if __name__ == "__main__":
                 build(id, 0.14).resize((192, 192)), (192 * (j % 5), 192 * (j // 5))
             )
         out.save("bulletin/props.jpg", quality=92)
+        if not archived():
+            preview_plates(Path("."), build)
     else:
         for id in ids:
             print(id, flush=True)
