@@ -58,6 +58,12 @@ copy.onclick=async()=>{
   try {await navigator.clipboard.writeText(brief.value);copy.textContent='Copied ✓'}
   catch {brief.select();copy.textContent='Selected · Ctrl/Cmd + C'}
 }
-brief.oninput=()=>copy.textContent='Copy prompt'
+function fitPrompt(){
+  brief.style.height='auto'
+  brief.style.height=(brief.scrollHeight+2)+'px'
+}
+brief.oninput=()=>{copy.textContent='Copy prompt';fitPrompt()}
+window.addEventListener('resize', fitPrompt)
+fitPrompt()
 </script>
 </body></html>
